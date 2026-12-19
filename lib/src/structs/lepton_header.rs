@@ -67,13 +67,13 @@ pub struct LeptonHeader {
 }
 
 impl LeptonHeader {
-    /// For certain versions of the rust encoder, we didn't handle truncation and corruption correctly.
+    /// Rust encoders 0.5.1 to 0.5.6 didn't handle truncation and corruption correctly.
     /// The correct behavior is to truncate the JPEG generated data up to the file size minus the garbage data,
     /// then write out the garbage data.
     ///
     /// The incorrect behavior was to write out the JPEG data, append the garbage data, and then truncate.
     pub fn bad_truncation_version(&self) -> bool {
-        self.encoder_version == 55
+        (51..=56).contains(&self.encoder_version)
     }
 
     pub fn read_lepton_fixed_header(
